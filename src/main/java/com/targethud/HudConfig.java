@@ -20,6 +20,8 @@ public final class HudConfig {
     public float x = 0.5f;
     /** Posisi atas kartu (0..1 dari tinggi layar). */
     public float y = 0.05f;
+    /** Warna latar gaya Classic (ARGB). Default hitam. */
+    public int classicColor = 0xF2000000;
 
     public static HudConfig get() {
         if (instance == null) instance = load();
@@ -53,7 +55,7 @@ public final class HudConfig {
 
     public void resetAll() {
         HudConfig d = new HudConfig();
-        style = d.style; radius = d.radius; scale = d.scale; x = d.x; y = d.y;
+        style = d.style; radius = d.radius; scale = d.scale; x = d.x; y = d.y; classicColor = d.classicColor;
     }
 
     public void save() {

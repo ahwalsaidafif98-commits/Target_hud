@@ -3,20 +3,31 @@
   "id": "targethud",
   "version": "1.0.0",
   "name": "Target HUD",
-  "description": "HUD target dengan 3 gaya (Default, Classic, Liquid Glass), sudut yang bisa diatur, dan posisi yang bisa digeser. Buka pengaturan dengan /targethud.",
+  "description": "HUD target dengan 3 gaya (Default, Classic dengan warna bebas, Liquid Glass), sudut yang bisa diatur, dan posisi yang bisa digeser. Pengaturan lewat Mod Menu atau /targethud.",
   "authors": [],
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
-    "client": ["com.targethud.TargetHudClient"]
+    "client": [
+      "com.targethud.TargetHudClient"
+    ],
+    "modmenu": [
+      "com.targethud.ModMenuIntegration"
+    ]
   },
   "mixins": [
-    { "config": "targethud.mixins.json", "environment": "client" }
+    {
+      "config": "targethud.mixins.json",
+      "environment": "client"
+    }
   ],
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }

@@ -103,8 +103,10 @@ public final class TargetHudRenderer {
         int h = HEIGHT;
         switch (style) {
             case CLASSIC -> {
-                // hitam pekat dengan garis tepi abu-abu
-                RoundRects.outlined(p, 0, 0, w, h, rad, 0xFF555555, row -> 0xF2000000);
+                // warna bisa diatur (default hitam), tepi sedikit lebih terang
+                int bg = HudConfig.get().classicColor;
+                int border = RoundRects.lerpColor(RoundRects.withAlpha(bg, 255), 0xFFFFFFFF, 0.3f);
+                RoundRects.outlined(p, 0, 0, w, h, rad, border, row -> bg);
             }
             case LIQUID_GLASS -> {
                 // bayangan lembut
