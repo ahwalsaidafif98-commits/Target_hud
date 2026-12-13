@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.targethud.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["DamageEventMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
